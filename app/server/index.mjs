@@ -59,16 +59,27 @@ function syncPortalFiles() {
 
 function findPhpBinary() {
   if (process.env.PHP_BIN && fs.existsSync(process.env.PHP_BIN)) return process.env.PHP_BIN;
-  const laragonPhpRoot = "C:\\laragon\\bin\\php";
-  if (fs.existsSync(laragonPhpRoot)) {
-    const dirs = fs
-      .readdirSync(laragonPhpRoot, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      .map((d) => path.join(laragonPhpRoot, d.name, "php.exe"))
-      .filter((p) => fs.existsSync(p))
-      .sort()
-      .reverse();
-    if (dirs.length > 0) return dirs[0];
+  if (process.platform === "win32") {
+    const laragonPhpRoot = "C:\\laragon\\bin\\php";
+    if (fs.existsSync(laragonPhpRoot)) {
+      const dirs = fs
+        .readdirSync(laragonPhpRoot, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => path.join(laragonPhpRoot, d.name, "php.exe"))
+        .filter((p) => fs.existsSync(p))
+        .sort()
+        .reverse();
+      if (dirs.length > 0) return dirs[0];
+    }
+    const commonWinPaths = [
+      "C:\\xampp\\php\\php.exe",
+      "C:\\php\\php.exe",
+      process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, "Programs", "php", "php.exe") : "",
+      process.env.USERPROFILE ? path.join(process.env.USERPROFILE, "scoop", "apps", "php", "current", "php.exe") : "",
+    ].filter(Boolean);
+    for (const p of commonWinPaths) {
+      if (fs.existsSync(p)) return p;
+    }
   }
   return "php";
 }
@@ -110,12 +121,21 @@ async function ensureLocalPhpPortal() {
     ? ["-S", "127.0.0.1:8085", "-t", PORTAL_DIR, routerPath]
     : ["-S", "127.0.0.1:8085", "-t", PORTAL_DIR];
 
+  let spawnErr = null;
   try {
     if (!managedPhpChild || managedPhpChild.killed || managedPhpChild.exitCode !== null) {
       managedPhpChild = spawn(phpBin, args, { cwd: PORTAL_DIR, windowsHide: true, stdio: "ignore" });
-      managedPhpChild.on("error", () => {});
+      managedPhpChild.on("error", (err) => {
+        spawnErr = err;
+      });
     }
     for (let i = 0; i < 12; i++) {
+      if (spawnErr) {
+        return {
+          started: false,
+          error: `PHP CLI not found (${spawnErr.message}). Install PHP 8+ on PATH or set PHP_BIN.`,
+        };
+      }
       await new Promise((r) => setTimeout(r, 200));
       const p = await probePortal(DEFAULT_PORTAL_URL);
       if (p.reachable) return { started: true, alreadyRunning: false };
@@ -1099,7 +1119,7 @@ ON DUPLICATE KEY UPDATE
   });
 
   // Frontend: Vite middleware in dev, static dist in production
-  if (process.env.NODE_ENV === "production") {
+  if (process.env.NODE_ENV === "production" || process.argv.includes("--prod")) {
     const distDir = path.join(APP_ROOT, "dist");
     app.use(express.static(distDir));
     app.get("/{*path}", (_req, res) => res.sendFile(path.join(distDir, "index.html")));

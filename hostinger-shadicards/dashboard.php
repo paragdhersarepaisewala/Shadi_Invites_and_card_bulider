@@ -3,23 +3,9 @@ require_once __DIR__ . '/config.php';
 start_secure_session();
 send_security_headers();
 
-// Ensure hardening schema elements exist even if DB migrated from v1
+// Ensure hardening schema elements exist (MySQL + SQLite compatible)
 function ensure_security_schema(PDO $pdo): void {
-    $colCheck = $pdo->query("SHOW COLUMNS FROM `cards` LIKE 'pin_hash'")->fetch();
-    if (!$colCheck) {
-        $pdo->exec("ALTER TABLE `cards` ADD COLUMN `pin_hash` VARCHAR(255) DEFAULT NULL AFTER `client_pin`");
-    }
-    $pdo->exec(
-        "CREATE TABLE IF NOT EXISTS `login_attempts` (
-            `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            `card_id` INT UNSIGNED NOT NULL,
-            `ip_hash` CHAR(64) NOT NULL,
-            `attempted_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            `succeeded` TINYINT(1) NOT NULL DEFAULT 0,
-            PRIMARY KEY (`id`),
-            KEY `idx_attempts_lookup` (`card_id`, `ip_hash`, `attempted_at`)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
-    );
+    ensure_shadi_schema($pdo);
 }
 
 // Strict CSRF token per PHP session (server-verified)
@@ -82,13 +68,17 @@ if ($card && $pdo) {
         unset($_SESSION['auth_cards'][$cardId]);
     }
 
-    // Count recent failed attempts in MySQL
-    $chk = $pdo->prepare(
-        "SELECT COUNT(*) AS fails, MAX(UNIX_TIMESTAMP(attempted_at)) AS last_ts
-         FROM login_attempts
-         WHERE card_id = ? AND ip_hash = ? AND succeeded = 0
-           AND attempted_at >= (NOW() - INTERVAL {$LOCKOUT_MINUTES} MINUTE)"
-    );
+    // Count recent failed attempts (MySQL or SQLite)
+    $attemptSql = db_driver($pdo) === 'sqlite'
+        ? "SELECT COUNT(*) AS fails, MAX(CAST(strftime('%s', attempted_at) AS INTEGER)) AS last_ts
+           FROM login_attempts
+           WHERE card_id = ? AND ip_hash = ? AND succeeded = 0
+             AND attempted_at >= datetime('now', '-{$LOCKOUT_MINUTES} minutes')"
+        : "SELECT COUNT(*) AS fails, MAX(UNIX_TIMESTAMP(attempted_at)) AS last_ts
+           FROM login_attempts
+           WHERE card_id = ? AND ip_hash = ? AND succeeded = 0
+             AND attempted_at >= (NOW() - INTERVAL {$LOCKOUT_MINUTES} MINUTE)";
+    $chk = $pdo->prepare($attemptSql);
     $chk->execute([$cardId, $ipHash]);
     $attRow = $chk->fetch();
     $recentFails = (int)($attRow['fails'] ?? 0);

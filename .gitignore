@@ -7,25 +7,15 @@ app/dist/
 .env
 .env.*
 hostinger-shadicards/config.local.php
+hostinger-shadicards/data/*.sqlite
 
 # Root reference videos
 /*.mp4
 
-# Generated renders, exports, drafts & raea run logs
+# Generated renders, exports, drafts & raea run logs (outputs excluded)
 raea-studio/projects/shadi-invites/out/*
 !raea-studio/projects/shadi-invites/out/.gitkeep
 raea-studio/projects/shadi-invites/.raea/record/
-
-# User-uploaded photos/audio & generated cutouts/vectors
-raea-studio/projects/shadi-invites/assets/uploads/*
-!raea-studio/projects/shadi-invites/assets/uploads/.gitkeep
-hostinger-shadicards/assets/uploads/*
-!hostinger-shadicards/assets/uploads/.gitkeep
-
-# Raw audio stems & legacy sample MP4s (not required at runtime)
-raea-studio/projects/shadi-invites/assets/music/raw/
-raea-studio/projects/shadi-invites/assets/music/*.wav
-hostinger-shadicards/assets/samples/*.mp4
 
 # OS & editor files
 .DS_Store

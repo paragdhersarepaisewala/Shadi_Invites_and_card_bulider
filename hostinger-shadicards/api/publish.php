@@ -52,7 +52,7 @@ try {
     try {
         $pdo = get_pdo();
     } catch (PDOException $dbEx) {
-        // Auto-create local database if missing (SQLSTATE 1049)
+        // Auto-create local MySQL database if missing (SQLSTATE 1049)
         if (strpos($dbEx->getMessage(), '1049') === false && stripos($dbEx->getMessage(), 'Unknown database') === false) {
             throw $dbEx;
         }
@@ -69,58 +69,28 @@ try {
         $pdo = get_pdo();
     }
 
-    // Ensure tables exist even on a fresh database
-    $tblCheck = $pdo->query("SHOW TABLES LIKE 'cards'")->fetch();
-    if (!$tblCheck && file_exists(__DIR__ . '/../schema.sql')) {
-        $schemaSql = file_get_contents(__DIR__ . '/../schema.sql') ?: '';
-        foreach (array_filter(array_map('trim', explode(';', $schemaSql))) as $stmtSql) {
-            if ($stmtSql === '' || strpos($stmtSql, '--') === 0) continue;
-            if (preg_match('/^(CREATE DATABASE|USE)\b/i', $stmtSql)) continue;
-            $pdo->exec($stmtSql);
-        }
-    }
+    ensure_shadi_schema($pdo);
 
-    // Ensure pin_hash column exists even on older databases
-    $colCheck = $pdo->query("SHOW COLUMNS FROM `cards` LIKE 'pin_hash'")->fetch();
-    if (!$colCheck) {
-        $pdo->exec("ALTER TABLE `cards` ADD COLUMN `pin_hash` VARCHAR(255) DEFAULT NULL AFTER `client_pin`");
-    }
-
-    $stmt = $pdo->prepare(
-        'INSERT INTO cards (slug, client_pin, pin_hash, religion, card_template, couple_title, groom_name, bride_name, wedding_date, primary_venue, config_json, music_url)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE
-           client_pin = VALUES(client_pin),
-           pin_hash = VALUES(pin_hash),
-           religion = VALUES(religion),
-           card_template = VALUES(card_template),
-           couple_title = VALUES(couple_title),
-           groom_name = VALUES(groom_name),
-           bride_name = VALUES(bride_name),
-           wedding_date = VALUES(wedding_date),
-           primary_venue = VALUES(primary_venue),
-           config_json = VALUES(config_json),
-           music_url = VALUES(music_url)'
-    );
-    $stmt->execute([
-        $slug,
-        '',
-        $pinHash,
-        $religion,
-        $cardTemplate,
-        $coupleTitle,
-        $groom,
-        $bride,
-        $weddingDate,
-        $primaryVenue,
-        $configJson,
-        $musicUrl ?: null,
+    upsert_shadi_card($pdo, [
+        'slug' => $slug,
+        'client_pin' => '',
+        'pin_hash' => $pinHash,
+        'religion' => $religion,
+        'card_template' => $cardTemplate,
+        'couple_title' => $coupleTitle,
+        'groom_name' => $groom,
+        'bride_name' => $bride,
+        'wedding_date' => $weddingDate,
+        'primary_venue' => $primaryVenue,
+        'config_json' => $configJson,
+        'music_url' => $musicUrl ?: null,
     ]);
 
     // Never return raw secret passcode in URLs
     echo json_encode([
         'ok' => true,
         'slug' => $slug,
+        'driver' => db_driver($pdo),
         'card_url' => "card.php?c=" . urlencode($slug),
         'dashboard_url' => "dashboard.php?c=" . urlencode($slug),
     ], JSON_UNESCAPED_UNICODE);

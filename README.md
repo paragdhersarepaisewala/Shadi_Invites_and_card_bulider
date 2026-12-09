@@ -3,7 +3,7 @@
 A full-stack Indian wedding ("Shadi") invitation studio with two integrated publishing tracks:
 
 1. **9:16 Animated Video Invitations** — React + TypeScript motion-graphics templates rendered on GPU via **raea** and optimized with **FFmpeg** for WhatsApp, Instagram Reels, and YouTube Shorts (`1080x1920`).
-2. **Interactive Web Shadi Cards & RSVP Portal** — Responsive **PHP + MySQL** digital invitation cards with animated cultural openings (jharokha gates, velvet theatre curtains, wax-seal envelopes, mashrabiya lattice doors, gate-fold booklets), background music, add-to-calendar links, guest RSVP submission, and PIN-protected host attendance dashboards (`hostinger-shadicards/`).
+2. **Interactive Web Shadi Cards & RSVP Portal** — Responsive **PHP** digital invitation cards with animated cultural openings (jharokha gates, velvet theatre curtains, wax-seal envelopes, mashrabiya lattice doors, gate-fold booklets), background music, add-to-calendar links, guest RSVP submission, and PIN-protected host attendance dashboards (`hostinger-shadicards/`). Runs **out of the box with zero Laragon or MySQL setup** (uses automatic local SQLite fallback when MySQL is not running), and uses **MySQL** seamlessly on Hostinger or when local MySQL is active.
 3. **Optional Local AI Photo Processing** — One-click background removal (**ComfyUI** + BiRefNet) and identity-preserving wedding vector portrait stylization (**ComfyUI** + Flux2-Klein).
 
 ---
@@ -20,14 +20,14 @@ A full-stack Indian wedding ("Shadi") invitation studio with two integrated publ
 │   └── projects/shadi-invites/
 │       ├── templates/                    # 7 animated 9:16 video templates (template.json + edit.tsx)
 │       ├── components/                   # Shared Indian motifs & TypeScript types
-│       └── assets/                       # Indian artwork, fonts, curated .m4a music & sample portraits
-├── hostinger-shadicards/                 # Standalone PHP + MySQL web card & RSVP portal
+│       └── assets/                       # Indian artwork, fonts, music (.m4a/.wav/raw), samples & uploads
+├── hostinger-shadicards/                 # Standalone PHP web card & RSVP portal (MySQL or auto-SQLite)
 │   ├── api/                              # publish.php & rsvp.php JSON endpoints
 │   ├── templates/                        # PHP card templates (Hindu, Muslim Nikah, Christian Vows)
 │   ├── schema.sql                        # MySQL schema (cards, rsvps, login_attempts)
-│   ├── seed.sql / seed_db.php            # Sample cards & UTF-8mb4 CLI seeder
-│   └── config.php                        # DB & publish key config (supports config.local.php & env vars)
-└── start-studio.bat                      # Windows one-click launcher
+│   ├── seed.sql / seed_db.php            # Sample cards & CLI seeder (MySQL + SQLite)
+│   └── config.php                        # DB & publish key config (auto-detects MySQL vs SQLite)
+└── start-studio.bat                      # Windows one-click launcher (auto-installs npm deps)
 ```
 
 ---
@@ -42,8 +42,9 @@ A full-stack Indian wedding ("Shadi") invitation studio with two integrated publ
 - **FFmpeg** (`ffmpeg` available on `PATH`) — remuxes H.264 + AAC `+faststart` and WhatsApp-ready share copies
 
 ### Required for Interactive Web Cards & RSVP Portal
-- **PHP 8+** (`php` on `PATH`, Laragon PHP under `C:\laragon\bin\php`, or `PHP_BIN` env var)
-- **MySQL / MariaDB** running on `127.0.0.1:3306` (e.g., via Laragon, XAMPP, Docker, or local MySQL)
+- **PHP 8+** (`php` on `PATH`, or set `PHP_BIN`; auto-detects standard Windows PHP paths and Laragon if present)
+- **No Laragon or MySQL required locally:** If MySQL is not running on `127.0.0.1:3306`, the portal automatically creates and seeds a local SQLite database (`hostinger-shadicards/data/shadicards.sqlite`) with 6 demo cards (demo host passcode: `Shagun@2026`).
+- If **MySQL / MariaDB** *is* running locally (Laragon, XAMPP, Docker, etc.), it automatically uses MySQL instead.
 
 ### Optional (AI Photo Cutout & Vector Portrait Stylization)
 - **ComfyUI** running locally on `http://127.0.0.1:8188` (configurable via `COMFYUI_URL`) with:
@@ -66,14 +67,13 @@ A full-stack Indian wedding ("Shadi") invitation studio with two integrated publ
    npm install
    ```
 
-3. **(Optional) Initialize the MySQL database for Web Cards:**
-   Ensure MySQL is running on `127.0.0.1:3306` (default user `root`, empty password; override with `SHADI_DB_*` env vars or `hostinger-shadicards/config.local.php`), then run:
+3. **(Optional) Pre-seed the database manually:**
+   When using local SQLite (default when no MySQL is running), the 6 sample cards are seeded automatically on first load. If you want to initialize MySQL (or re-seed manually), run:
    ```sh
    cd ../hostinger-shadicards
    php seed_db.php
    ```
-   This creates the `shadicards` database, applies `schema.sql`, and seeds 6 sample cards across Hindu, Muslim, and Christian traditions (demo host dashboard passcode: `Shagun@2026`).
-   *(Note: Publishing a card directly from the studio via `/api/export-card` also auto-creates the `shadicards` database and tables on a fresh local MySQL instance.)*
+   *(Demo host dashboard passcode for seeded cards: `Shagun@2026`.)*
 
 ---
 
@@ -82,9 +82,9 @@ A full-stack Indian wedding ("Shadi") invitation studio with two integrated publ
 ### Development Mode
 
 **Windows (one-click):**
-Double-click `start-studio.bat` in the repository root, which starts the server and opens `http://localhost:3088`.
+Double-click `start-studio.bat` in the repository root. It installs `app/node_modules` automatically if missing, starts the server, and opens `http://localhost:3088`.
 
-**Cross-platform CLI:**
+**Cross-platform (Windows / macOS / Linux):**
 ```sh
 cd app
 npm run dev
@@ -103,11 +103,10 @@ cd app
 npm run build
 npm start
 ```
-*(On Windows PowerShell: `$env:NODE_ENV="production"; node server/index.mjs`)*
 
-### Standalone PHP Web Portal
+### Standalone PHP Web Portal (Without Studio)
 
-You can also run the web cards portal independently:
+You can also run the web cards portal directly on any computer with PHP 8+ (no Laragon or MySQL needed):
 ```sh
 cd hostinger-shadicards
 php -S 127.0.0.1:8085 router.php
@@ -122,7 +121,9 @@ Open **http://127.0.0.1:8085** to browse published cards, submit guest RSVPs, or
 | --- | --- | --- |
 | `PORT` | `3088` | Port for Shagun Studio Express + Vite server |
 | `COMFYUI_URL` | `http://127.0.0.1:8188` | Local ComfyUI API endpoint |
-| `PHP_BIN` | Auto-detected (`C:\laragon\bin\php` or `php`) | Path to PHP CLI binary |
+| `PHP_BIN` | Auto-detected (`PATH`, standard Windows paths, or Laragon) | Path to PHP CLI binary |
+| `SHADI_DB_DRIVER` | `auto` | `auto` (MySQL if running, else SQLite), `mysql`, or `sqlite` |
+| `SHADI_SQLITE_PATH` | `hostinger-shadicards/data/shadicards.sqlite` | SQLite database file path when using SQLite |
 | `SHADI_DB_HOST` | `127.0.0.1` | MySQL host for `hostinger-shadicards` |
 | `SHADI_DB_PORT` | `3306` | MySQL port |
 | `SHADI_DB_NAME` | `shadicards` | MySQL database name |
