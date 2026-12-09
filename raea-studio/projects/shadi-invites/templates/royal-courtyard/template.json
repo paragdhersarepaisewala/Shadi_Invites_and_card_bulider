@@ -1,0 +1,18 @@
+{
+  "id": "royal-courtyard",
+  "name": "Royal Courtyard • शुभविवाह",
+  "tagline": "Pastel palace courtyard, starry Save-the-Date & sunset floral canopy",
+  "description": "Inspired by classic Indian royal destination invites — opens in a sunlit Udaipur palace courtyard with peacocks and marigold torans, transitions into a firework-lit starry Save-the-Date, and concludes under a rose sunset floral canopy.",
+  "entry": "templates/royal-courtyard/edit.tsx",
+  "compositionId": "royal-courtyard",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSeconds": 36,
+  "recommendedMusic": "music/royal-shehnai.m4a",
+  "palette": ["#fbf5e9", "#7a1421", "#d4a843", "#121a36"],
+  "tags": ["Royal", "Destination", "Day & Night", "Peacock"],
+  "supportsFunctions": true,
+  "maxFunctionsDisplay": 4,
+  "previewCover": "indian/bg-palace-courtyard.png"
+}

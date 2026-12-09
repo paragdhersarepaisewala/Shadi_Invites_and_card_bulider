@@ -1,0 +1,9 @@
+[workspace]
+	id = ws_b56cc81c
+	name = invite-studio
+	layout = monorepo
+[project "shadi-invites"]
+	path = projects/shadi-invites
+	id = pj_a3a0caa8
+	storage = inline
+	client = invite-only

@@ -1,0 +1,18 @@
+{
+  "id": "emerald-sangeet-glam",
+  "name": "Emerald & Gold Royal Sangeet",
+  "tagline": "Emerald silk, swinging disco balls & lanterns, fireworks & dark timeline",
+  "description": "Opulent evening Sangeet, Cocktail & Reception template — pairs royal emerald velvet and starry skies with individually swinging mirror disco balls and Moroccan brass lanterns, midnight filigree plaques, fireworks, and a glowing vertical itinerary.",
+  "entry": "templates/emerald-sangeet-glam/edit.tsx",
+  "compositionId": "emerald-sangeet-glam",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSeconds": 36,
+  "recommendedMusic": "music/sangeet-celebration.m4a",
+  "palette": ["#0b3027", "#f5cb6c", "#0f1735", "#fff4d4"],
+  "tags": ["Sangeet", "Cocktail", "Glam", "Emerald & Gold"],
+  "supportsFunctions": true,
+  "maxFunctionsDisplay": 4,
+  "previewCover": "indian/bg-emerald-sangeet.png"
+}

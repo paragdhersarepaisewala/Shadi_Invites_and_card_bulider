@@ -1,0 +1,18 @@
+{
+  "id": "nikah-royal-crescent",
+  "name": "Nikah Royal Crescent • نِكاح",
+  "tagline": "Mughal emerald Mihrab arch, jasmine pearl toran & starry Walima",
+  "description": "Designed for Muslim Nikah & Dawat-e-Walima celebrations — opens under a glowing emerald crescent crest & pearl jasmine toran, showcases couple vows inside an ornate gold Mihrab arch, and closes with a lantern-lit Walima itinerary.",
+  "entry": "templates/nikah-royal-crescent/edit.tsx",
+  "compositionId": "nikah-royal-crescent",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSeconds": 36,
+  "recommendedMusic": "music/nikah-serenade.m4a",
+  "palette": ["#0c3b2e", "#fdf8ee", "#d4af37", "#11221b"],
+  "tags": ["Muslim", "Nikah", "Walima", "Emerald & Ivory"],
+  "supportsFunctions": true,
+  "maxFunctionsDisplay": 4,
+  "previewCover": "indian/bg-nikah-emerald.png"
+}

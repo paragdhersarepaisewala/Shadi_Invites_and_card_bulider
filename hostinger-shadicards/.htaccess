@@ -1,0 +1,19 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Skip existing files and directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Redirect /card/<slug>, /dashboard/<slug>, or /<slug>/ so relative assets/ & api/ resolve cleanly
+  RewriteRule ^card/([a-zA-Z0-9_-]+)/?$ card.php?c=$1 [R=302,L,QSA]
+  RewriteRule ^dashboard/([a-zA-Z0-9_-]+)/?$ dashboard.php?c=$1 [R=302,L,QSA]
+  RewriteRule ^([a-z0-9][a-z0-9-]*)/$ card.php?c=$1 [R=302,L,QSA]
+
+  # Clean single-segment slug: /<slug>
+  RewriteRule ^([a-z0-9][a-z0-9-]*)$ card.php?c=$1 [L,QSA]
+</IfModule>

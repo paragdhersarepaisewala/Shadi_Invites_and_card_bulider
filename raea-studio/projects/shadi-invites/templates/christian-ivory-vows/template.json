@@ -1,0 +1,18 @@
+{
+  "id": "christian-ivory-vows",
+  "name": "Chapel Ivory Vows • Holy Matrimony",
+  "tagline": "Stained-glass sanctuary, white rose botanical arch & candlelit reception",
+  "description": "Designed for Christian Holy Matrimony & Reception invitations — opens with radiant stained-glass cathedral light & dovecross crest, frames couple details inside a stone botanical arch with aisle candles, and presents an illuminated wedding schedule.",
+  "entry": "templates/christian-ivory-vows/edit.tsx",
+  "compositionId": "christian-ivory-vows",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSeconds": 36,
+  "recommendedMusic": "music/chapel-strings.m4a",
+  "palette": ["#f9f5ee", "#485947", "#c8a45d", "#334139"],
+  "tags": ["Christian", "Chapel", "Ivory & Sage", "Holy Matrimony"],
+  "supportsFunctions": true,
+  "maxFunctionsDisplay": 4,
+  "previewCover": "indian/bg-chapel-stained-glass.png"
+}

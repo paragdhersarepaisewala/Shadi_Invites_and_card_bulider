@@ -1,0 +1,18 @@
+{
+  "id": "heritage-utsav",
+  "name": "Heritage Palace • Multi-Function Suite",
+  "tagline": "Dedicated animated scenes for Haldi, Sangeet, Mandap, Vidaai & RSVP",
+  "description": "Inspired by grand multi-event Indian wedding suites — opens with sacred emblem & heritage palace courtyard, then dynamically generates custom-themed animated cards for every wedding function (Haldi, Sangeet, Mandap/Pheras, Vidaai), and ends with a warm family RSVP.",
+  "entry": "templates/heritage-utsav/edit.tsx",
+  "compositionId": "heritage-utsav",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSeconds": 48,
+  "recommendedMusic": "music/sangeet-celebration.m4a",
+  "palette": ["#fbf6eb", "#5b1024", "#e09f1f", "#14213d"],
+  "tags": ["Multi-Function", "Haldi & Sangeet", "Jharokha", "Grand Suite"],
+  "supportsFunctions": true,
+  "maxFunctionsDisplay": 6,
+  "previewCover": "indian/gold-jharokha-frame.png"
+}

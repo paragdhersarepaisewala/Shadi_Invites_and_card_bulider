@@ -1,0 +1,18 @@
+{
+  "id": "pastel-floral-garden",
+  "name": "Pastel Rose & Ivory Garden",
+  "tagline": "Blush rose U-toran, floral watercolor plaques, smoke transitions & itinerary",
+  "description": "Soft romantic pastel rose garden aesthetic — opens with U-shaped blush rose & eucalyptus garlands, swinging floral latkans, intertwined wedding rings crest, Bride & Groom arch portraits, and a rose-bordered ceremony itinerary.",
+  "entry": "templates/pastel-floral-garden/edit.tsx",
+  "compositionId": "pastel-floral-garden",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSeconds": 36,
+  "recommendedMusic": "music/mandap-serenade.m4a",
+  "palette": ["#fdf5f2", "#8e2943", "#d4a843", "#7ea187"],
+  "tags": ["Pastel", "Floral", "Romantic", "Day Wedding"],
+  "supportsFunctions": true,
+  "maxFunctionsDisplay": 4,
+  "previewCover": "indian/bg-pastel-rose-garden.png"
+}

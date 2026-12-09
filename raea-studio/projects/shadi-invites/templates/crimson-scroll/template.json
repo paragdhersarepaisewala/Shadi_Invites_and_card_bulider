@@ -1,0 +1,18 @@
+{
+  "id": "crimson-scroll",
+  "name": "Rajwada Crimson Scroll",
+  "tagline": "Royal maroon damask, unfurling parchment scroll, bride & groom medallions",
+  "description": "Inspired by opulent Rajwada wedding scrolls — opens with a golden Ganesha mandala & Sanskrit shloka on crimson silk, unfurls an antique parchment scroll with couple portrait, showcases Bride & Groom medallions with parents' names, and closes with a Namaste RSVP seal.",
+  "entry": "templates/crimson-scroll/edit.tsx",
+  "compositionId": "crimson-scroll",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSeconds": 36,
+  "recommendedMusic": "music/mandap-serenade.m4a",
+  "palette": ["#5b0d15", "#f3ce7a", "#f7edd7", "#c94b2d"],
+  "tags": ["Rajwada", "Scroll", "Traditional", "Hindi & English"],
+  "supportsFunctions": true,
+  "maxFunctionsDisplay": 3,
+  "previewCover": "indian/bg-crimson-damask.png"
+}

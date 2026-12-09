@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', 'Georgia', serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', 'Segoe Script', cursive;
+}
+
+.font-alex {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+}
+
+.font-yatra {
+  font-family: 'Yatra One', 'Noto Serif Devanagari', serif;
+}
+
+.font-devanagari {
+  font-family: 'Noto Serif Devanagari', 'Nirmala UI', serif;
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+@keyframes bellSwingA {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes bellSwingB {
+  0%, 100% { transform: rotate(5deg); }
+  50% { transform: rotate(-7deg); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes fadeRiseIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
